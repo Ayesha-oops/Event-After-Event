@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customize Your Event | EverAfter Events</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+    <a href="index.html" class="logo">
+        <img src="EverAfter Events Luxury Monogram.png"
+             alt="EverAfter Events Logo">
+    </a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <!-- Explore Dropdown -->
+        <li class="dropdown">
+            <a href="services.html">Explore ▾</a>
+            <ul class="dropdown-menu">
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Our Services</a></li>
+                <li><a href="gallery.html">Event Gallery</a></li>
+                <li><a href="packages.html">Event Packages</a></li>
+                <li><a href="offers.html">Special Offers</a></li>
+            </ul>
+        </li>
+        <!-- Event Types Dropdown -->
+        <li class="dropdown">
+            <a href="#">Event Types ▾</a>
+            <ul class="dropdown-menu">
+                <li><a href="wedding.html">Weddings</a></li>
+                <li><a href="birthdays.html">Birthdays</a></li>
+                <li><a href="social.html">Social Events</a></li>
+                <li><a href="corporate.html">Corporate Events</a></li>
+            </ul>
+        </li>
+        <!-- Plan Event Dropdown -->
+        <li class="dropdown">
+            <a href="customize.html">Plan Event ▾</a>
+            <ul class="dropdown-menu">
+                <li><a href="customize.html">Customize Event</a></li>
+                <li><a href="estimator.html">Budget Estimator</a></li>
+                <li><a href="booking.html">Book an Event</a></li>
+                <li><a href="confirmation.html">Booking Confirmation</a></li>
+                <li><a href="manage-bookings.html">Manage Bookings</a></li>
+            </ul>
+        </li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="faqs.html">FAQs</a></li>
+    </ul>
+</nav>
+    </header>
+
+    <section class="page-banner customize-banner">
+        <p class="small-heading">MAKE IT YOUR OWN</p>
+        <h1>Customize Your Event</h1>
+        <p>Choose the services that make your celebration special.</p>
+    </section>
+
+    <section class="section">
+
+        <div class="form-container">
+
+            <h2 class="section-title">Plan Your Perfect Event</h2>
+
+            <form id="customizeForm">
+
+                <label for="customerName">Your Name</label>
+                <input type="text" id="customerName"
+                       placeholder="Enter your full name">
+
+                <label for="customerEmail">Email Address</label>
+                <input type="email" id="customerEmail"
+                       placeholder="Enter your email">
+
+                <label for="eventType">Event Category</label>
+                <select id="eventType">
+                    <option value="">Select an event category</option>
+                    <option value="Wedding">Wedding</option>
+                    <option value="Birthday">Birthday</option>
+                    <option value="Corporate">Corporate</option>
+                    <option value="Social">Social</option>
+                </select>
+
+                <label for="eventName">Event Type</label>
+                <select id="eventName">
+                    <option value="">Select your event</option>
+                </select>
+
+                <h3 class="form-subheading">Additional Services</h3>
+
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" name="extra" value="Decoration">
+                        Decoration
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="extra" value="Catering">
+                        Catering
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="extra" value="Photography">
+                        Photography
+                    </label>
+                </div>
+
+                <label for="eventDate">Preferred Event Date</label>
+                <input type="date" id="eventDate">
+
+                <label for="message">Additional Requirements</label>
+                <textarea id="message" rows="4"
+                          placeholder="Tell us about your event..."></textarea>
+
+                <button type="submit" class="btn submit-btn">
+                    Submit Request
+                </button>
+
+                <p id="formMessage"></p>
+
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 EverAfter Events. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
