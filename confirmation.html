@@ -5,24 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Booking Confirmation</title>
   <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="amir.css">
 </head>
 <body>
 
   <!-- Header Section -->
   <header>
-    <h1>Booking Confirmation</h1>
-    <p>Thank you for booking with us</p>
-
     <!-- Navigation Links -->
-    <nav>
-      <a href="estimator.html">Budget Estimator</a>
-      <a href="book.html">Book an Event</a>
-      
+    <nav class="navbar">
+ 
+        <a href="index.html" class="logo">
+            <img src="EverAfter Events Luxury Monogram.png"
+                 alt="EverAfter Events Logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="services.html">Explore ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                    <li><a href="gallery.html">Event Gallery</a></li>
+                    <li><a href="packages.html">Event Packages</a></li>
+                    <li><a href="offers.html">Special Offers</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Event Types ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="wedding.html">Weddings</a></li>
+                    <li><a href="birthdays.html">Birthdays</a></li>
+                    <li><a href="social.html">Social Events</a></li>
+                    <li><a href="corporate.html">Corporate Events</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="customize.html">Plan Event ▾</a>
+
+                <ul class="dropdown-menu">
+                    <li><a href="customize.html">Customize Event</a></li>
+                    <li><a href="estimator.html">Budget Estimator</a></li>
+                    <li><a href="book.html">Book an Event</a></li>
+                    <li><a href="confirmation.html">Booking Confirmation</a></li>
+                    <li><a href="manage.html">Manage Bookings</a></li>
+                </ul>
+            </li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="faqs.html">FAQs</a></li>
+
+        </ul>
     </nav>
   </header>
 
   <!-- Main Content -->
   <main>
+    <h1> Booking Confirmation </h1>
     <h2>Your Booking Details</h2>
 
     <!-- Booking details will be shown here by confirmation.js -->
@@ -30,8 +67,8 @@
 
     <br>
     <a class="btn" href="manage.html">View all bookings</a>
+   
   </main>
-
   <!-- Footer Section -->
   <footer>
     <p>&copy; 2026 Event Management Project</p>
