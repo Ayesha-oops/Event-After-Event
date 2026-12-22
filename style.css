@@ -1,271 +1,407 @@
-/* Color Theme */
+
+/* =========================================
+   EVERAFTER EVENTS
+   AMIR HAMZA - PAGE SPECIFIC CSS
+   Theme: Charcoal, Cream & Antique Gold
+========================================= */
+
+/* GENERAL SETTINGS */
+
 :root {
-  --main:      #c5a059;
-  --main-dark: #a6823c;
-  --accent:    #2c2c2c;
-  --light:     #f7f3ea;
-  --page-bg:   #faf8f5;
-  --footer:    #141414;
-  --text:      #222222;
+    --main: #C6A15B;
+    --main-dark: #AD8846;
+    --accent: #2C2C2C;
+    --light: #F7F4EF;
+    --page-bg: #F7F4EF;
+    --footer: #1C1B19;
+    --text: #302B27;
 }
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: var(--page-bg);
-  color: var(--text);
-  margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--text);
+    margin: 0;
+    line-height: 1.6;
 }
 
-/* Header Banner */
-header {
-  background: linear-gradient(135deg, var(--footer), var(--accent));
-  color: white;
-  text-align: center;
-  padding: 40px 20px 70px;
-  border-bottom: 4px solid var(--main);
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.page-header {
+    background: linear-gradient(135deg, #141414, #2C2C2C);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    border-bottom: 4px solid var(--main);
 }
 
-header h1 {
-  margin: 0 0 8px;
-  font-size: 32px;
-  letter-spacing: 0.5px;
-  color: var(--main);
+.page-header h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    letter-spacing: 0.5px;
+    color: var(--main);
 }
 
-header p {
-  margin: 0;
-  opacity: 0.9;
-  font-size: 16px;
+.page-header p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 16px;
 }
 
-/* Navigation Bar */
-nav {
-  margin-top: 20px;
-}
+/* =========================================
+   MAIN CONTENT CARD
+========================================= */
 
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 0 12px;
-  font-weight: 600;
-  font-size: 15px;
-}
-
-nav a:hover {
-  color: var(--main);
-}
-
-/* Main Card */
 main {
-  max-width: 760px;
-  margin: -45px auto 40px;
-  background: white;
-  padding: 30px;
-  border-radius: 14px;
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+    max-width: 760px;
+    margin: 40px auto;
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
 }
 
-/* Wider Card for Manage Bookings Table */
 main.wide {
-  max-width: 1100px;
+    max-width: 1100px;
 }
 
-h2 {
-  color: var(--main-dark);
-  font-size: 18px;
-  margin: 26px 0 12px;
-  padding-bottom: 6px;
-  border-bottom: 2px solid var(--light);
+/* =========================================
+   HEADINGS
+========================================= */
+
+main h2 {
+    color: #A9874F;
+    font-size: 20px;
+    margin: 26px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--light);
 }
 
-h2:first-of-type {
-  margin-top: 0;
+main h2:first-of-type {
+    margin-top: 0;
 }
 
-/* Form Layout */
+/* =========================================
+   FORM LAYOUT
+========================================= */
+
 .grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 14px;
 }
 
 label {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 600;
-  font-size: 14px;
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
 }
 
-input, select {
-  width: 100%;
-  padding: 11px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 15px;
-  background: #fff;
+input,
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #D8CCB8;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: #FFFFFF;
+    color: var(--text);
 }
 
-input:focus, select:focus {
-  outline: 2px solid var(--main);
-  border-color: var(--main-dark);
+input:focus,
+select:focus {
+    outline: 2px solid var(--main);
+    border-color: var(--main-dark);
 }
 
-/* Error Messages */
+/* =========================================
+   ERROR MESSAGES
+========================================= */
+
 .error {
-  color: #c0392b;
-  font-size: 13px;
-  margin-top: 4px;
+    color: #C0392B;
+    font-size: 13px;
+    margin-top: 4px;
 }
 
-/* Add-on Checkboxes */
+/* =========================================
+   ADDITIONAL SERVICES CHECKBOXES
+========================================= */
+
 .addons {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
 }
 
 .check {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: normal;
-  margin: 0;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid #D8CCB8;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
 }
 
 .check:hover {
-  border-color: var(--main);
+    border-color: var(--main);
 }
 
 .check:has(input:checked) {
-  background: var(--light);
-  border-color: var(--main);
+    background-color: var(--light);
+    border-color: var(--main);
 }
 
 .check input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--main);
+    width: 18px;
+    height: 18px;
+    accent-color: var(--main);
 }
 
-/* Buttons */
-button, .btn {
-  background: var(--main);
-  color: white;
-  border: 0;
-  padding: 12px 18px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  display: inline-block;
+/* =========================================
+   BUTTONS
+========================================= */
+
+button,
+.btn {
+    background-color: var(--main);
+    color: #211D17;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s ease;
 }
 
-button:hover, .btn:hover {
-  background: var(--main-dark);
+button:hover,
+.btn:hover {
+    background-color: var(--main-dark);
 }
 
-/* Full-width Buttons for Forms & Estimator */
-form button, #calcBtn {
-  width: 100%;
-  padding: 14px;
-  margin-top: 24px;
-  font-size: 17px;
+/* FORM BUTTONS */
+
+form button,
+#calcBtn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 24px;
+    font-size: 17px;
 }
 
-/* Red Delete Button */
+/* DELETE BUTTON */
+
 button.delete {
-  background: #c0392b;
+    background-color: #C0392B;
+    color: white;
 }
 
 button.delete:hover {
-  background: #96281b;
+    background-color: #96281B;
 }
 
-/* Estimator Result Box */
+/* =========================================
+   BUDGET ESTIMATOR
+========================================= */
+
+#calcBtn {
+    background-color: var(--main);
+    color: #211D17;
+}
+
+#calcBtn:hover {
+    background-color: var(--main-dark);
+}
+
+/* ESTIMATOR RESULT */
+
 .total {
-  margin-top: 20px;
-  padding: 18px;
-  text-align: center;
-  font-size: 24px;
-  font-weight: bold;
-  color: var(--main-dark);
-  background: var(--light);
-  border-left: 6px solid var(--main);
-  border-radius: 8px;
+    margin-top: 20px;
+    padding: 18px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #A9874F;
+    background-color: var(--light);
+    border-left: 6px solid var(--main);
+    border-radius: 8px;
 }
 
 .total:empty {
-  display: none;
+    display: none;
 }
 
-/* Confirmation Details Box */
+/* =========================================
+   BOOKING CONFIRMATION
+========================================= */
+
 #details {
-  background: var(--light);
-  padding: 20px;
-  border-radius: 8px;
-  border-left: 6px solid var(--main);
-  line-height: 1.8;
+    background-color: var(--light);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 6px solid var(--main);
+    line-height: 1.8;
 }
 
-/* Manage Bookings Search & Table */
+#details table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+#details th,
+#details td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #D8CCB8;
+}
+
+#details th {
+    background-color: #2C2C2C;
+    color: var(--main);
+}
+
+/* =========================================
+   MANAGE BOOKINGS
+========================================= */
+
 #search {
-  max-width: 320px;
-  margin-right: 10px;
-  margin-bottom: 14px;
+    max-width: 320px;
+    margin-right: 10px;
+    margin-bottom: 14px;
 }
 
 .table-wrap {
-  overflow-x: auto;
-  margin-top: 16px;
+    overflow-x: auto;
+    margin-top: 16px;
 }
 
 table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
 }
 
-th, td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #D8CCB8;
 }
 
 th {
-  background: var(--accent);
-  color: var(--main);
+    background-color: #2C2C2C;
+    color: var(--main);
 }
 
 tr:hover {
-  background: var(--light);
+    background-color: var(--light);
 }
 
-/* Footer */
+/* TABLE ACTION BUTTONS */
+
+.table-wrap button {
+    margin: 3px;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+/* BOOKING STATUS */
+
+.Pending {
+    color: #A9874F;
+    font-weight: bold;
+}
+
+.Approved {
+    color: #27834A;
+    font-weight: bold;
+}
+
+.Cancelled {
+    color: #C0392B;
+    font-weight: bold;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
 footer {
-  background: var(--footer);
-  color: var(--light);
-  text-align: center;
-  padding: 128px;
-  font-size: 14px;
+    background-color: var(--footer);
+    color: #F5EBDD;
+    text-align: center;
+    padding: 18px;
+    font-size: 14px;
+    margin-top: 40px;
 }
 
-/* Mobile Screen */
+footer p {
+    margin: 0;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    main.wide {
+        width: 94%;
+    }
+
+    .addons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 600px) {
-  .grid, .addons {
-    grid-template-columns: 1fr;
-  }
-  header h1 {
-    font-size: 26px;
-  }
+
+    .grid,
+    .addons {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header h1 {
+        font-size: 26px;
+    }
+
+    main {
+        width: 94%;
+        padding: 20px;
+        margin: 25px auto;
+    }
+
+    main.wide {
+        width: 94%;
+    }
+
+    #search {
+        max-width: 100%;
+    }
+
+    .table-wrap {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
 }
