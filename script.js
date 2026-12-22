@@ -1,176 +1,222 @@
-// MOBILE NAVIGATION
 
-// ===================================
-// MOBILE NAVIGATION
-// ===================================
+// Available Events
+const eventOptions = {
+    Wedding: ["Mehndi", "Baraat", "Reception"],
 
-document.querySelectorAll(".menu-toggle").forEach((button) => {
+    Birthday: [
+        "Kids' Birthday",
+        "Adult Birthday",
+        "Surprise Birthday"
+    ],
 
-    button.addEventListener("click", () => {
+    Corporate: [
+        "Conference",
+        "Seminar",
+        "Product Launch"
+    ],
 
-        const nav = document.querySelector(".nav");
+    Social: [
+        "Engagement",
+        "Anniversary",
+        "Graduation Party"
+    ]
+};
 
-        const isOpen = nav.classList.toggle("open");
 
-        button.setAttribute("aria-expanded", String(isOpen));
+// Get Customize Form Elements
+const eventType = document.getElementById("eventType");
+const eventName = document.getElementById("eventName");
+
+
+// Update Event Options
+function updateEventOptions(selectedType, selectedEvent) {
+
+    if (!eventName || !eventType) {
+        return;
+    }
+
+    eventName.innerHTML =
+        '<option value="">Select your event</option>';
+
+    const options = eventOptions[selectedType] || [];
+
+    options.forEach(function(event) {
+
+        const option = document.createElement("option");
+
+        option.value = event;
+        option.textContent = event;
+
+        eventName.appendChild(option);
+    });
+
+    if (selectedEvent && options.includes(selectedEvent)) {
+        eventName.value = selectedEvent;
+    }
+}
+
+
+// Change Events When Category Changes
+if (eventType && eventName) {
+
+    eventType.addEventListener("change", function() {
+
+        updateEventOptions(eventType.value, "");
+
+    });
+
+
+    // Read Information from URL
+    const parameters = new URLSearchParams(window.location.search);
+
+    const category = parameters.get("type");
+    const selectedEvent = parameters.get("event");
+
+
+    // Automatically Select the Event
+    if (category && eventOptions[category]) {
+
+        eventType.value = category;
+
+        updateEventOptions(category, selectedEvent);
+    }
+}
+
+
+// Explore Event Category Buttons
+const selectionButtons = document.querySelectorAll(".select-event");
+
+selectionButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const type = button.getAttribute("data-type");
+        const selectedEvent = button.getAttribute("data-event");
+
+
+        // If an individual event is selected
+        if (type && selectedEvent) {
+
+            window.location.href =
+                "customize.html?type=" + encodeURIComponent(type) +
+                "&event=" + encodeURIComponent(selectedEvent);
+
+        }
+
+        // If only an event category is selected
+        else if (type === "Wedding") {
+
+            window.location.href = "wedding.html";
+
+        }
+
+        else if (type === "Birthday") {
+
+            window.location.href = "birthdays.html";
+
+        }
+
+        else if (type === "Corporate") {
+
+            window.location.href = "corporate.html";
+
+        }
+
+        else if (type === "Social") {
+
+            window.location.href = "social.html";
+
+        }
 
     });
 
 });
 
 
-// ===================================
-// CONTACT FORM VALIDATION
-// ===================================
+// Customize Event Form
+const customizeForm = document.getElementById("customizeForm");
 
-const contactForm = document.getElementById("contactForm");
+if (customizeForm) {
 
-if (contactForm) {
-
-    // Validation rules for each field
-
-    const fields = {
-
-        name: {
-            error: "nameError",
-
-            validate: value => value.trim().length >= 2,
-
-            message: "Please enter your name (at least 2 characters)."
-        },
-
-        email: {
-            error: "emailError",
-
-            validate: value =>
-                /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim()),
-
-            message: "Please enter a valid email address."
-        },
-
-        subject: {
-            error: "subjectError",
-
-            validate: value => value.trim().length > 0,
-
-            message: "Please enter a subject."
-        },
-
-        message: {
-            error: "messageError",
-
-            validate: value => value.trim().length >= 10,
-
-            message: "Please enter a message of at least 10 characters."
-        }
-
-    };
-
-
-    // Function to validate individual fields
-
-    function validateField(fieldName) {
-
-        const input = contactForm.elements[fieldName];
-
-        const rule = fields[fieldName];
-
-        const errorElement =
-            document.getElementById(rule.error);
-
-        const valid = rule.validate(input.value);
-
-
-        if (valid) {
-
-            errorElement.textContent = "";
-
-            input.classList.remove("invalid");
-
-            input.setAttribute("aria-invalid", "false");
-
-        } else {
-
-            errorElement.textContent = rule.message;
-
-            input.classList.add("invalid");
-
-            input.setAttribute("aria-invalid", "true");
-
-        }
-
-        return valid;
-
-    }
-
-
-    // Check fields while the user types
-
-    Object.keys(fields).forEach(fieldName => {
-
-        contactForm.elements[fieldName].addEventListener("input", () => {
-
-            validateField(fieldName);
-
-            document.getElementById("formSuccess").textContent = "";
-
-        });
-
-    });
-
-
-    // Validate everything before submitting
-
-    contactForm.addEventListener("submit", event => {
+    customizeForm.addEventListener("submit", function(event) {
 
         event.preventDefault();
 
-        let formIsValid = true;
+
+        // Get Form Values
+        const name = document.getElementById("customerName").value.trim();
+
+        const email = document.getElementById("customerEmail").value.trim();
+
+        const category = document.getElementById("eventType").value;
+
+        const selectedEvent = document.getElementById("eventName").value;
+
+        const date = document.getElementById("eventDate").value;
+
+        const message = document.getElementById("formMessage");
 
 
-        Object.keys(fields).forEach(fieldName => {
+        // Check Required Fields
+        if (name === "" || email === "" ||
+            category === "" || selectedEvent === "" || date === "") {
 
-            if (!validateField(fieldName)) {
-
-                formIsValid = false;
-
-            }
-
-        });
-
-
-        if (!formIsValid) {
-
-            document.getElementById("formSuccess").textContent = "";
-
-            const firstInvalid = contactForm.querySelector(".invalid");
-
-            if (firstInvalid) {
-
-                firstInvalid.focus();
-
-            }
+            message.style.color = "red";
+            message.textContent = "Please complete all required fields.";
 
             return;
-
         }
 
 
-        // Successful validation
+        // Check Email
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        document.getElementById("formSuccess").textContent =
-            "Thank you! Your message has passed validation.";
+        if (!emailPattern.test(email)) {
 
-        contactForm.reset();
+            message.style.color = "red";
+            message.textContent = "Please enter a valid email address.";
+
+            return;
+        }
 
 
-        contactForm.querySelectorAll(".invalid").forEach(input => {
+        // Check Event Date
+        const today = new Date();
 
-            input.classList.remove("invalid");
+        today.setHours(0, 0, 0, 0);
 
-            input.setAttribute("aria-invalid", "false");
+        const chosenDate = new Date(date + "T00:00:00");
+
+        if (chosenDate < today) {
+
+            message.style.color = "red";
+            message.textContent = "Please select today or a future date.";
+
+            return;
+        }
+
+
+        // Get Additional Services
+        const selectedServices =
+            document.querySelectorAll('input[name="extra"]:checked');
+
+        let services = [];
+
+        selectedServices.forEach(function(service) {
+
+            services.push(service.value);
 
         });
+
+
+        // Display Success Message
+        message.style.color = "green";
+
+        message.textContent =
+            "Thank you, " + name +
+            "! Your customization request has been completed on this demo page.";
+
+        alert("Your request has been checked successfully!");
 
     });
 
