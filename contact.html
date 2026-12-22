@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | EverAfter Events</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+
+        <a class="logo" href="index.html">
+            EverAfter <span>Events</span>
+        </a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation"
+            aria-expanded="false">☰</button>
+
+        <nav class="nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="social.html">Social Events</a>
+            <a class="active" href="contact.html">Contact Us</a>
+            <a href="faqs.html">FAQs</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Page Banner -->
+        <section class="page-banner">
+
+            <p class="eyebrow">WE'RE HERE TO HELP</p>
+
+            <h1>Contact Us</h1>
+
+            <p>
+                Tell us about your idea, ask a question
+                or get in touch with our team.
+            </p>
+
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section contact-layout">
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+
+                <p class="eyebrow">GET IN TOUCH</p>
+
+                <h2>
+                    Let's Talk About Your Next Event.
+                </h2>
+
+                <p>
+                    Use the form and provide the correct details.
+                    JavaScript checks the information before
+                    showing a success message.
+                </p>
+
+                <div class="contact-detail">
+
+                    <strong>Email</strong>
+
+                    <span>
+                        everafterevents@gmail.com
+                    </span>
+
+                </div>
+
+                <div class="contact-detail">
+
+                    <strong>Phone</strong>
+
+                    <span>
+                        +92 3196732181
+                    </span>
+
+                </div>
+
+                <div class="contact-detail">
+
+                    <strong>Location</strong>
+
+                    <span>
+                        Karachi, Pakistan
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Contact Form -->
+            <form id="contactForm" class="form-card" novalidate>
+
+                <h2>Send Us a Message</h2>
+
+                <!-- Name -->
+                <div class="form-row">
+
+                    <label for="name">
+                        Full Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required>
+
+                    <small class="error" id="nameError"></small>
+
+                </div>
+
+                <!-- Email -->
+                <div class="form-row">
+
+                    <label for="email">
+                        Email Address *
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="name@example.com"
+                        required>
+
+                    <small class="error" id="emailError"></small>
+
+                </div>
+
+                <!-- Subject -->
+                <div class="form-row">
+
+                    <label for="subject">
+                        Subject *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        placeholder="What is your message about?"
+                        required>
+
+                    <small class="error" id="subjectError"></small>
+
+                </div>
+
+                <!-- Message -->
+                <div class="form-row">
+
+                    <label for="message">
+                        Your Message *
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        placeholder="Write your message here..."
+                        required></textarea>
+
+                    <small class="error" id="messageError"></small>
+
+                </div>
+
+                <!-- Submit -->
+                <button class="btn" type="submit">
+                    Submit Message
+                </button>
+
+                <p
+                    id="formSuccess"
+                    class="success"
+                    role="status"
+                    aria-live="polite">
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <a class="logo light" href="index.html">
+            EverAfter <span>Events</span>
+        </a>
+
+        <p>Making meaningful moments memorable.</p>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="social.html">Social Events</a>
+            <a href="faqs.html">FAQs</a>
+        </div>
+
+        <small>
+            © 2026 EverAfter Events. Student Project.
+        </small>
+
+    </footer>
+
+</body>
+</html>
