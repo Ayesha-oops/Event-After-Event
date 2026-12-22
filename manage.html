@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Bookings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <h1>Manage Bookings</h1>
+    <p>Admin Page for Customer Bookings</p>
+
+    <!-- Navigation Links -->
+    <nav>
+      <a href="estimator.html">Budget Estimator</a>
+      <a href="book.html">Book an Event</a>
+      
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="wide">
+    <h2>All Bookings</h2>
+
+    <!-- Search and Buttons -->
+    <div>
+      <input type="text" id="search" placeholder="Search by name, ID or event...">
+      <button class="delete" onclick="deleteAll()">Delete All Bookings</button>
+      <button onclick="restoreSamples()">Restore Sample Data</button>
+    </div>
+
+    <!-- Bookings Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Event</th>
+            <th>Package</th>
+            <th>Total</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rows">
+          <!-- Rows will be added by manage.js -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2026 Event Management Project</p>
+  </footer>
+
+  <!-- JavaScript File -->
+  <script src="manage.js"></script>
+
+</body>
+</html>
